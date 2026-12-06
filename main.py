@@ -14,9 +14,18 @@ ROAST = (
 
 
 def main() -> None:
+    # Competition gate: /output/entry.txt must be UTF-8 text of 1-180
+    # characters, not only white space. Normalise and enforce it here so
+    # the entry can never fail the gate on a stray trailing space or
+    # newline.
+    text = ROAST.rstrip()
+    if not 1 <= len(text) <= 180:
+        raise ValueError(
+            f"roast must be 1-180 characters, got {len(text)}"
+        )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ROAST)
+        f.write(text)
 
 
 if __name__ == "__main__":
