@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""One Line, No Mercy: Roast Your Codebase.
+
+Writes a single brutally honest roast of a messy codebase to
+/output/entry.txt. Python 3.13 standard library only.
+"""
+
+import os
+
+ROAST = (
+    "utils.py is a 2,000-line god file, the tests haven't passed "
+    "since 2021, and final_v2_FINAL_REAL.py is somehow still not final."
+)
+
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ROAST)
+
+
+if __name__ == "__main__":
+    main()
